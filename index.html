@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Shark Exch - ₹500 डिपॉजिट पर ₹500 फ्री</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Noto+Sans+Devanagari:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    :root {
+      --bg-deep: #020612;
+      --royal-navy: #061539;
+      --royal-blue: #0b2d75;
+      --electric-cyan: #00d2ff;
+      --gold-bright: #fff6b7;
+      --gold-main: #ffd000;
+      --gold-rich: #f59e0b;
+      --gold-deep: #92400e;
+      --emerald-glow: #00ff94;
+      --crimson-hot: #ff1e4d;
+    }
+
+    html, body {
+      min-height: 100vh;
+      width: 100%;
+      background:
+        radial-gradient(circle at 50% 0%, #103b8c 0%, #05112e 45%, #01040c 100%);
+      color: #ffffff;
+      font-family: 'Noto Sans Devanagari', 'Montserrat', sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow-x: hidden;
+      padding: 18px 12px;
+      position: relative;
+    }
+
+    /* Ambient Luxury Background Glows */
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .ambient-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(95px);
+      opacity: 0.32;
+    }
+
+    .orb-1 {
+      width: 340px;
+      height: 340px;
+      background: #0088ff;
+      top: -90px;
+      left: -80px;
+      animation: driftOrb 9s ease-in-out infinite alternate;
+    }
+
+    .orb-2 {
+      width: 300px;
+      height: 300px;
+      background: #ffb700;
+      bottom: -80px;
+      right: -70px;
+      animation: driftOrb 11s ease-in-out infinite alternate-reverse;
+    }
+
+    @keyframes driftOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(24px, -20px) scale(1.12); }
+    }
+
+    /* Floating Golden Sparkle Particles */
+    #sparkle-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .sparkle-dot {
+      position: absolute;
+      border-radius: 50%;
+      background: radial-gradient(circle, #fff8c9 0%, #ffc400 60%, transparent 100%);
+      opacity: 0;
+      animation: floatSparkle linear infinite;
+    }
+
+    @keyframes floatSparkle {
+      0% {
+        transform: translateY(105vh) scale(0.5);
+        opacity: 0;
+      }
+      15% {
+        opacity: 0.75;
+      }
+      85% {
+        opacity: 0.65;
+      }
+      100% {
+        transform: translateY(-10vh) scale(1.15);
+        opacity: 0;
+      }
+    }
+
+    /* Main Luxury Glass Card */
+    .landing-card {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 440px;
+      background: linear-gradient(180deg, rgba(9, 28, 72, 0.92) 0%, rgba(3, 10, 28, 0.97) 100%);
+      border: 1.5px solid rgba(255, 208, 0, 0.42);
+      border-radius: 26px;
+      padding: 18px 16px 22px;
+      box-shadow:
+        0 28px 65px rgba(0, 0, 0, 0.82),
+        0 0 40px rgba(0, 140, 255, 0.22),
+        inset 0 1px 1px rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      text-align: center;
+    }
+
+    /* Top Verified Pill */
+    .top-status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(90deg, rgba(255, 208, 0, 0.12), rgba(255, 208, 0, 0.22), rgba(255, 208, 0, 0.12));
+      border: 1px solid rgba(255, 208, 0, 0.52);
+      color: var(--gold-bright);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      padding: 6px 15px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+      text-transform: uppercase;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+    }
+
+    .live-pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--emerald-glow);
+      box-shadow: 0 0 10px var(--emerald-glow), 0 0 18px var(--emerald-glow);
+      animation: pulseDot 1.3s ease-in-out infinite;
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.7); }
+    }
+
+    /* Hero Banner */
+    .hero-banner-link {
+      display: block;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .hero-banner {
+      position: relative;
+      width: 100%;
+      border-radius: 20px;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 20%, #155bd4 0%, #072363 50%, #020a22 100%);
+      border: 2px solid rgba(255, 208, 0, 0.85);
+      box-shadow:
+        0 14px 34px rgba(0, 0, 0, 0.68),
+        0 0 28px rgba(0, 174, 255, 0.28),
+        inset 0 1px 1px rgba(255, 255, 255, 0.35);
+      padding: 18px 14px 16px;
+      margin-bottom: 24px;
+    }
+
+    .hero-banner img.custom-poster-img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 14px;
+    }
+
+    .banner-rays {
+      position: absolute;
+      inset: -45%;
+      background: repeating-conic-gradient(
+        from 0deg,
+        rgba(0, 210, 255, 0.13) 0deg 9deg,
+        transparent 9deg 22deg
+      );
+      animation: spinSlow 24s linear infinite;
+      pointer-events: none;
+    }
+
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .banner-inner {
+      position: relative;
+      z-index: 2;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      margin-bottom: 10px;
+    }
+
+    .shark-svg {
+      width: 34px;
+      height: 34px;
+      filter: drop-shadow(0 0 10px rgba(0, 210, 255, 0.85));
+    }
+
+    .brand-name {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 30px;
+      font-weight: 900;
+      letter-spacing: 1.5px;
+      line-height: 1;
+      text-transform: uppercase;
+      background: linear-gradient(180deg, #ffffff 0%, #d8f1ff 55%, #78cdff 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 3px 0 #03153a);
+    }
+
+    .brand-name span {
+      background: linear-gradient(180deg, #fff9c4 0%, #ffc800 55%, #d97706 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .vip-strip {
+      display: inline-block;
+      background: rgba(255, 208, 0, 0.16);
+      border: 1px solid rgba(255, 208, 0, 0.65);
+      border-radius: 999px;
+      padding: 4px 14px;
+      margin-bottom: 12px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 1.4px;
+      color: #ffec8c;
+      text-transform: uppercase;
+    }
+
+    .poster-card {
+      background: linear-gradient(180deg, rgba(4, 21, 62, 0.92) 0%, rgba(2, 10, 30, 0.96) 100%);
+      border: 1.5px solid rgba(255, 208, 0, 0.85);
+      border-radius: 16px;
+      padding: 13px 10px 12px;
+      box-shadow:
+        0 10px 24px rgba(0, 0, 0, 0.65),
+        inset 0 0 22px rgba(255, 208, 0, 0.16);
+    }
+
+    .poster-flex {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .gift-icon {
+      font-size: 32px;
+      filter: drop-shadow(0 4px 12px rgba(255, 200, 0, 0.55));
+      animation: bobGift 2.4s ease-in-out infinite;
+      flex-shrink: 0;
+    }
+
+    .gift-icon.delay {
+      animation-delay: 0.55s;
+    }
+
+    @keyframes bobGift {
+      0%, 100% { transform: translateY(0) rotate(-4deg); }
+      50% { transform: translateY(-6px) rotate(4deg); }
+    }
+
+    .amount-block {
+      font-family: 'Montserrat', sans-serif;
+      flex: 1;
+    }
+
+    .amount-num {
+      display: block;
+      font-size: 40px;
+      font-weight: 900;
+      line-height: 0.94;
+      background: linear-gradient(180deg, #fffde4 0%, #ffd700 45%, #ff9500 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 3px 0 #592e00);
+    }
+
+    .amount-sub {
+      display: block;
+      font-size: 15px;
+      font-weight: 900;
+      letter-spacing: 2.2px;
+      color: #ffffff;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.9);
+      margin-top: 2px;
+    }
+
+    .plus-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      margin: 5px auto;
+      border-radius: 50%;
+      background: linear-gradient(180deg, #fff082 0%, #f59e0b 100%);
+      color: #1c0d00;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 20px;
+      font-weight: 900;
+      box-shadow: 0 0 14px rgba(255, 208, 0, 0.85);
+    }
+
+    .welcome-ribbon {
+      margin-top: 10px;
+      display: inline-block;
+      background: linear-gradient(90deg, #b45309, #ffd700, #fff6b0, #ffd700, #b45309);
+      color: #160a00;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: 1.6px;
+      padding: 5px 18px;
+      border-radius: 999px;
+      box-shadow: 0 4px 16px rgba(255, 208, 0, 0.45);
+      text-transform: uppercase;
+    }
+
+    /* =========================================================
+       ULTRA-PREMIUM 3D VIP SIGN UP BUTTON DESIGN
+       ========================================================= */
+    .premium-cta-zone {
+      position: relative;
+      margin: 8px 0 24px;
+      padding-top: 10px;
+    }
+
+    /* Ambient Glow Under Button */
+    .cta-underglow {
+      position: absolute;
+      left: 8%;
+      right: 8%;
+      bottom: -8px;
+      height: 36px;
+      background: radial-gradient(ellipse at center, rgba(255, 200, 0, 0.72) 0%, rgba(255, 140, 0, 0.25) 55%, transparent 80%);
+      filter: blur(14px);
+      pointer-events: none;
+      animation: underglowPulse 2.2s ease-in-out infinite;
+    }
+
+    @keyframes underglowPulse {
+      0%, 100% { opacity: 0.7; transform: scaleX(0.95); }
+      50% { opacity: 1; transform: scaleX(1.06); }
+    }
+
+    /* Floating Top Bonus Ribbon Tag */
+    .cta-float-badge {
+      position: absolute;
+      top: -2px;
+      right: 16px;
+      z-index: 5;
+      background: linear-gradient(90deg, #ff1744 0%, #ff5252 50%, #ff1744 100%);
+      color: #ffffff;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 10.5px;
+      font-weight: 900;
+      letter-spacing: 0.8px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      border: 1.5px solid #fff3b0;
+      box-shadow: 0 4px 14px rgba(255, 23, 68, 0.65);
+      text-transform: uppercase;
+      animation: badgeFloat 1.8s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    @keyframes badgeFloat {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-3px) scale(1.05); }
+    }
+
+    /* Rotating Conic Border Shell */
+    .signup-btn-shell {
+      position: relative;
+      display: block;
+      width: 100%;
+      padding: 3px;
+      border-radius: 20px;
+      overflow: hidden;
+      text-decoration: none;
+      box-shadow:
+        0 14px 34px rgba(0, 0, 0, 0.65),
+        0 6px 0 #7a3b00,
+        0 0 26px rgba(255, 196, 0, 0.42);
+      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.18s ease;
+      animation: shellBreathe 2.4s ease-in-out infinite;
+    }
+
+    /* Spinning Light Ring inside Shell */
+    .signup-btn-shell::before {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 220%;
+      aspect-ratio: 1 / 1;
+      background: conic-gradient(
+        from 0deg,
+        #fff9c4 0deg,
+        #ffb700 45deg,
+        #3b1c00 110deg,
+        #ffd700 180deg,
+        #ffffff 210deg,
+        #f59e0b 255deg,
+        #3b1c00 315deg,
+        #fff9c4 360deg
+      );
+      transform: translate(-50%, -50%);
+      animation: rotateBorderLight 3.2s linear infinite;
+      z-index: 0;
+    }
+
+    @keyframes rotateBorderLight {
+      0% { transform: translate(-50%, -50%) rotate(0deg); }
+      100% { transform: translate(-50%, -50%) rotate(360deg); }
+    }
+
+    @keyframes shellBreathe {
+      0%, 100% {
+        transform: translateY(0) scale(1);
+        box-shadow:
+          0 14px 34px rgba(0, 0, 0, 0.65),
+          0 6px 0 #7a3b00,
+          0 0 20px rgba(255, 196, 0, 0.4);
+      }
+      50% {
+        transform: translateY(-2px) scale(1.015);
+        box-shadow:
+          0 18px 40px rgba(0, 0, 0, 0.72),
+          0 6px 0 #7a3b00,
+          0 0 36px rgba(255, 208, 0, 0.8);
+      }
+    }
+
+    .signup-btn-shell:hover {
+      transform: translateY(-3px) scale(1.02);
+    }
+
+    .signup-btn-shell:active {
+      transform: translateY(4px) scale(0.985) !important;
+      box-shadow:
+        0 6px 18px rgba(0, 0, 0, 0.65),
+        0 2px 0 #7a3b00,
+        0 0 18px rgba(255, 208, 0, 0.55) !important;
+    }
+
+    /* Inner Metallic Gold Surface */
+    .signup-btn-inner {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      width: 100%;
+      padding: 13px 16px 13px 14px;
+      border-radius: 17px;
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.42) 0%, rgba(255, 255, 255, 0.05) 42%, rgba(0, 0, 0, 0.08) 100%),
+        linear-gradient(135deg, #fff199 0%, #ffd000 32%, #f59e0b 68%, #ffdf4d 100%);
+      box-shadow:
+        inset 0 2px 2px rgba(255, 255, 255, 0.85),
+        inset 0 -3px 6px rgba(133, 58, 0, 0.45);
+      overflow: hidden;
+    }
+
+    /* Glass Sheen Sweep Across Button */
+    .signup-btn-inner::after {
+      content: "";
+      position: absolute;
+      top: -20%;
+      left: -85%;
+      width: 55%;
+      height: 150%;
+      background: linear-gradient(
+        115deg,
+        transparent 0%,
+        rgba(255, 255, 255, 0.25) 30%,
+        rgba(255, 255, 255, 0.85) 50%,
+        rgba(255, 255, 255, 0.2) 70%,
+        transparent 100%
+      );
+      transform: skewX(-24deg);
+      animation: luxurySheen 2.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+      pointer-events: none;
+    }
+
+    @keyframes luxurySheen {
+      0% { left: -85%; }
+      42%, 100% { left: 145%; }
+    }
+
+    /* Left Crown / Spark Emblem */
+    .btn-left-emblem {
+      width: 46px;
+      height: 46px;
+      border-radius: 13px;
+      background: linear-gradient(180deg, #1b0d00 0%, #3a1d00 100%);
+      border: 1.5px solid rgba(255, 240, 150, 0.7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow:
+        0 4px 12px rgba(0, 0, 0, 0.35),
+        inset 0 1px 2px rgba(255, 255, 255, 0.25);
+    }
+
+    .btn-left-emblem svg {
+      width: 24px;
+      height: 24px;
+      filter: drop-shadow(0 0 6px rgba(255, 208, 0, 0.8));
+    }
+
+    /* Center Two-Line Text */
+    .btn-text-group {
+      flex: 1;
+      text-align: left;
+      line-height: 1.15;
+    }
+
+    .btn-main-label {
+      display: block;
+      font-family: 'Montserrat', 'Noto Sans Devanagari', sans-serif;
+      font-size: 22px;
+      font-weight: 900;
+      letter-spacing: 0.7px;
+      color: #160900;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.65);
+    }
+
+    .btn-sub-label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #421d00;
+      margin-top: 2px;
+    }
+
+    /* Right Animated Circle Arrow */
+    .btn-right-arrow {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: linear-gradient(180deg, #1a0c00 0%, #090400 100%);
+      border: 1.5px solid rgba(255, 245, 180, 0.75);
+      color: #ffd700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.38);
+    }
+
+    .btn-right-arrow svg {
+      width: 20px;
+      height: 20px;
+      animation: arrowGlide 1.15s ease-in-out infinite;
+    }
+
+    @keyframes arrowGlide {
+      0%, 100% { transform: translateX(-2px); }
+      50% { transform: translateX(3px); }
+    }
+
+    /* Subtle Click Trust Line below Button */
+    .cta-micro-note {
+      margin-top: 12px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #bfd8ff;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      opacity: 0.9;
+    }
+
+    .cta-micro-note span.check-dot {
+      color: var(--emerald-glow);
+      font-size: 13px;
+    }
+
+    /* =========================================================
+       ANIMATED HINDI OFFER BOX (ऊपर-नीचे और छोटा-बड़ा उभरता हुआ)
+       ========================================================= */
+    .hindi-offer-card {
+      position: relative;
+      background: linear-gradient(180deg, rgba(255, 28, 74, 0.14) 0%, rgba(255, 196, 0, 0.1) 100%);
+      border: 1.5px solid rgba(255, 208, 0, 0.55);
+      border-radius: 20px;
+      padding: 18px 12px 16px;
+      margin-bottom: 18px;
+      overflow: hidden;
+      box-shadow:
+        inset 0 0 24px rgba(255, 196, 0, 0.1),
+        0 10px 26px rgba(0, 0, 0, 0.45);
+    }
+
+    .limited-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: linear-gradient(90deg, #e11d48, #ff3b5c, #e11d48);
+      color: #ffffff;
+      font-size: 15.5px;
+      font-weight: 900;
+      padding: 6px 18px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      box-shadow: 0 0 18px rgba(255, 30, 77, 0.65);
+      animation: tagBounce 1.35s ease-in-out infinite;
+    }
+
+    .bouncing-hindi-text {
+      display: block;
+      font-size: 29px;
+      font-weight: 900;
+      line-height: 1.32;
+      color: #ffec7a;
+      text-shadow:
+        0 3px 0 #702a00,
+        0 0 20px rgba(255, 208, 0, 0.8);
+      animation: zoomUpDown 1.4s ease-in-out infinite;
+      transform-origin: center center;
+      will-change: transform;
+    }
+
+    .bouncing-hindi-text .free-glow {
+      display: inline-block;
+      color: var(--emerald-glow);
+      text-shadow:
+        0 3px 0 #004726,
+        0 0 20px rgba(0, 255, 148, 0.85);
+    }
+
+    @keyframes zoomUpDown {
+      0% {
+        transform: translateY(4px) scale(0.92);
+      }
+      50% {
+        transform: translateY(-7px) scale(1.09);
+      }
+      100% {
+        transform: translateY(4px) scale(0.92);
+      }
+    }
+
+    @keyframes tagBounce {
+      0%, 100% { transform: translateY(0) scale(0.96); }
+      50% { transform: translateY(-4px) scale(1.06); }
+    }
+
+    .timer-badge {
+      margin-top: 13px;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(2, 8, 24, 0.65);
+      border: 1px solid rgba(255, 208, 0, 0.35);
+      padding: 6px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #ffe2e2;
+    }
+
+    .timer-digits {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 14px;
+      font-weight: 900;
+      color: #ffd700;
+      letter-spacing: 1px;
+    }
+
+    /* Trust Feature Grid */
+    .trust-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .trust-box {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.07) 0%, rgba(255, 255, 255, 0.03) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 14px;
+      padding: 10px 6px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #e2eeff;
+      line-height: 1.35;
+    }
+
+    .trust-box .t-icon {
+      display: block;
+      font-size: 18px;
+      margin-bottom: 4px;
+    }
+
+    .footer-legal {
+      margin-top: 14px;
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.52);
+      letter-spacing: 0.3px;
+    }
+
+    /* Responsive Adjustments for Compact Mobiles */
+    @media (max-width: 390px) {
+      .brand-name {
+        font-size: 25px;
+      }
+      .amount-num {
+        font-size: 34px;
+      }
+      .btn-main-label {
+        font-size: 19px;
+      }
+      .btn-sub-label {
+        font-size: 11.5px;
+      }
+      .btn-left-emblem {
+        width: 40px;
+        height: 40px;
+      }
+      .btn-right-arrow {
+        width: 35px;
+        height: 35px;
+      }
+      .bouncing-hindi-text {
+        font-size: 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient-bg">
+    <div class="ambient-orb orb-1"></div>
+    <div class="ambient-orb orb-2"></div>
+  </div>
+  <div id="sparkle-layer" aria-hidden="true"></div>
+
+  <main class="landing-card">
+    <!-- Top Live Status -->
+    <div class="top-status-pill">
+      <span class="live-pulse-dot"></span>
+      <span>VIP WELCOME BONUS LIVE</span>
+    </div>
+
+    <!-- Top Hero Banner (Clickable to Client Link) -->
+    <a href="https://readdyanna.co/?mth" class="hero-banner-link" target="_blank" rel="noopener noreferrer">
+      <section class="hero-banner">
+        <!--
+          अगर आप क्लाइंट की WhatsApp वाली असली फोटो ऊपर लगाना चाहते हैं,
+          तो नीचे वाली img लाइन को अनकमेंट करें और banner-rays व banner-inner हटा दें:
+          <img src="banner.jpg" alt="Shark Exch ₹500 Deposit + ₹500 Bonus" class="custom-poster-img" />
+        -->
+        <div class="banner-rays"></div>
+        <div class="banner-inner">
+          <div class="brand-row">
+            <svg class="shark-svg" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M54 36C45 36 39 24 34 10C25 18 19 28 10 34C19 36 27 38 35 44C41 48 48 45 54 36Z" fill="url(#sharkGrad)" stroke="#a3ecff" stroke-width="2" />
+              <path d="M12 46C22 41 38 41 52 47" stroke="#ffd700" stroke-width="3" stroke-linecap="round" />
+              <defs>
+                <linearGradient id="sharkGrad" x1="10" y1="10" x2="54" y2="46" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#00eaff" />
+                  <stop offset="1" stop-color="#0044cc" />
+                </linearGradient>
+              </defs>
+            </svg>
+            <div class="brand-name">SHARK <span>EXCH</span></div>
+          </div>
+
+          <div class="vip-strip">★ EXCLUSIVE BONUS OFFER ★</div>
+
+          <div class="poster-card">
+            <div class="poster-flex">
+              <div class="gift-icon" aria-hidden="true">🎁</div>
+              <div class="amount-block">
+                <span class="amount-num">₹500</span>
+                <span class="amount-sub">DEPOSIT</span>
+              </div>
+              <div class="gift-icon delay" aria-hidden="true">🎁</div>
+            </div>
+
+            <div class="plus-pill">+</div>
+
+            <div class="amount-block">
+              <span class="amount-num">₹500</span>
+              <span class="amount-sub">BONUS</span>
+            </div>
+
+            <div class="welcome-ribbon">★ WELCOME BONUS ★</div>
+          </div>
+        </div>
+      </section>
+    </a>
+
+    <!-- ULTRA-PREMIUM 3D VIP SIGN UP BUTTON -->
+    <section class="premium-cta-zone" aria-label="साइन अप करें">
+      <div class="cta-underglow"></div>
+      <div class="cta-float-badge">⚡ 100% BONUS</div>
+
+      <a
+        href="https://readdyanna.co/?mth"
+        class="signup-btn-shell"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <div class="signup-btn-inner">
+          <div class="btn-left-emblem" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M3 17L5 8L9.5 12L12 5L14.5 12L19 8L21 17H3Z" fill="url(#crownGold)" stroke="#fff7c2" stroke-width="1.3" stroke-linejoin="round" />
+              <rect x="4" y="18.5" width="16" height="2" rx="1" fill="#ffd700" />
+              <defs>
+                <linearGradient id="crownGold" x1="12" y1="5" x2="12" y2="17" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#fff8b8" />
+                  <stop offset="1" stop-color="#f59e0b" />
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+
+          <div class="btn-text-group">
+            <span class="btn-main-label">SIGN UP NOW</span>
+            <span class="btn-sub-label">अभी जुड़ें और ₹500 फ्री पाएँ</span>
+          </div>
+
+          <div class="btn-right-arrow" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M5 12H19M19 12L13 6M19 12L13 18" stroke="#ffd700" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+        </div>
+      </a>
+
+      <div class="cta-micro-note">
+        <span class="check-dot">✔</span>
+        <span>सिर्फ 30 सेकंड में नई ID बनाएं • तुरंत बोनस चालू</span>
+      </div>
+    </section>
+
+    <!-- ANIMATED HINDI OFFER TEXT (ऊपर-नीचे और छोटा-बड़ा उभरता हुआ) -->
+    <section class="hindi-offer-card" aria-label="लिमिटेड टाइम ऑफर">
+      <div class="limited-pill">🔥 लिमिटेड टाइम ऑफर 🔥</div>
+      <div class="bouncing-hindi-text">
+        ₹500 डिपॉजिट पर<br />
+        <span class="free-glow">₹500 फ्री!</span>
+      </div>
+      <div class="timer-badge">
+        <span>⏳ ऑफर समाप्त होने में:</span>
+        <span class="timer-digits" id="countdownTimer">14:59</span>
+      </div>
+    </section>
+
+    <!-- Trust Highlights -->
+    <section class="trust-grid">
+      <div class="trust-box">
+        <span class="t-icon">⚡</span>
+        तुरंत ID<br />एक्टिवेशन
+      </div>
+      <div class="trust-box">
+        <span class="t-icon">🛡️</span>
+        100% सुरक्षित<br />व भरोसेमंद
+      </div>
+      <div class="trust-box">
+        <span class="t-icon">💸</span>
+        24×7 फास्ट<br />विथड्रॉल
+      </div>
+    </section>
+
+    <p class="footer-legal">18+ Only | Terms &amp; Conditions Apply</p>
+  </main>
+
+  <script>
+    (function () {
+      // 1. Live Countdown Timer
+      var timeLeft = 14 * 60 + 59;
+      var timerEl = document.getElementById("countdownTimer");
+
+      function updateTimer() {
+        var mins = Math.floor(timeLeft / 60);
+        var secs = timeLeft % 60;
+        timerEl.textContent = (mins < 10 ? "0" : "") + mins + ":" + (secs < 10 ? "0" : "") + secs;
+        timeLeft = timeLeft > 0 ? timeLeft - 1 : 14 * 60 + 59;
+      }
+
+      updateTimer();
+      setInterval(updateTimer, 1000);
+
+      // 2. Subtle Luxury Floating Gold Sparkles
+      var sparkleLayer = document.getElementById("sparkle-layer");
+      var totalSparkles = 18;
+
+      for (var i = 0; i < totalSparkles; i++) {
+        var dot = document.createElement("span");
+        dot.className = "sparkle-dot";
+        var size = Math.random() * 4 + 2;
+        dot.style.width = size + "px";
+        dot.style.height = size + "px";
+        dot.style.left = Math.random() * 100 + "%";
+        dot.style.animationDuration = (Math.random() * 7 + 6) + "s";
+        dot.style.animationDelay = (Math.random() * 6) + "s";
+        sparkleLayer.appendChild(dot);
+      }
+    })();
+  </script>
+</body>
+</html>
